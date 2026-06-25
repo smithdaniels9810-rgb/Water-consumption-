@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Water Consumption Calculator</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>
+            💧 Water
+            <small>calculator</small>
+        </h1>
+
+        <!-- Input Section -->
+        <div class="card">
+            <div class="input-group">
+                <label for="litersPerDay">🚿 Daily use (L)</label>
+                <input type="number" id="litersPerDay" placeholder="e.g. 120" value="180" min="0" step="1">
+            </div>
+            <div class="input-group">
+                <label for="householdSize">👤 Household</label>
+                <input type="number" id="householdSize" placeholder="e.g. 3" value="3" min="1" step="1">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" id="calculateBtn">📊 Calculate</button>
+                <button class="btn btn-outline" id="resetBtn">↺ Reset</button>
+            </div>
+        </div>
+
+        <!-- Stats: daily, weekly, monthly -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-item"><div class="value" id="dailyDisplay">—</div><div class="label">Daily</div><div class="sub">litres</div></div>
+            <div class="stat-item"><div class="value" id="weeklyDisplay">—</div><div class="label">Weekly</div><div class="sub">litres</div></div>
+            <div class="stat-item"><div class="value" id="monthlyDisplay">—</div><div class="label">Monthly</div><div class="sub">litres</div></div>
+        </div>
+
+        <!-- Comparison against recommended -->
+        <div class="comparison-box" id="comparisonBox">
+            <span class="text">📊 vs recommended</span>
+            <span class="badge" id="comparisonBadge">—</span>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="rec-card" id="recCard">
+            <h4>💡 Water-saving tips</h4>
+            <ul id="recList">
+                <li>Enter your daily usage to get started</li>
+            </ul>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-wrapper">
+            <canvas id="usageChart" width="400" height="180"></canvas>
+        </div>
+        <div class="footnote">Recommended: ~120 L / person / day (includes indoor use)</div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
